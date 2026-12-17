@@ -1,7 +1,7 @@
 import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
 import { ActiveWorkout, AppMode, BusinessTab, Machine, MachineStatus, MemberProfile, MemberTab, RedemptionRecord, RewardItem } from '../types';
 
-const API = 'http://localhost:8000/api';
+const API = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000/api';
 
 interface AsipCtx {
   mode: AppMode; setMode: (m: AppMode) => void;
