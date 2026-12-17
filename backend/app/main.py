@@ -75,6 +75,14 @@ def init_db():
         c.executemany("INSERT INTO machines VALUES (?,?,?,?,?,?)", [
             ("ASIP-001", "Smart Cycle #1 (Arduino Hardware)", "Cardio Zone A", "Available", 0.0, None),
             ("ASIP-002", "Smart Cycle #2", "Cardio Zone A", "Available", 0.0, None),
+            ("ASIP-003", "Smart Cycle #3", "Cardio Zone A", "Available", 0.0, None),
+            ("ASIP-004", "Smart Cycle #4", "Cardio Zone A", "Available", 0.0, None),
+            ("ASIP-005", "Smart Cycle #5", "Cardio Zone A", "Available", 0.0, None),
+            ("ASIP-006", "Smart Cycle #6", "Cardio Zone A", "Available", 0.0, None),
+            ("ASIP-007", "Smart Cycle #7", "Cardio Zone A", "Available", 0.0, None),
+            ("ASIP-008", "Smart Cycle #8", "Cardio Zone A", "Available", 0.0, None),
+            ("ASIP-009", "Smart Cycle #9", "Cardio Zone A", "Available", 0.0, None),
+            ("ASIP-010", "Smart Cycle #10", "Cardio Zone A", "Available", 0.0, None),
         ])
     if c.execute("SELECT COUNT(*) FROM members").fetchone()[0] == 0:
         c.executemany("INSERT INTO members VALUES (?,?,?,?,?,?,?,?,?,?,?)", [
@@ -171,7 +179,7 @@ def start_session(body: StartSessionIn):
         conn.close()
         raise HTTPException(status_code=409, detail=f"Machine {mid} is {m['status']}")
     rider = mem["name"] if mem else "Member"
-    conn.execute("UPDATE machines SET status = 'In Use', current_rider = ? WHERE id = ?", (rider, mid))
+    conn.execute("UPDATE machines SET status = 'Available', current_rider = ? WHERE id = ?", (rider, mid))
     conn.commit()
     conn.close()
     return {"ok": True, "machine_id": mid, "machine_name": m["name"]}
